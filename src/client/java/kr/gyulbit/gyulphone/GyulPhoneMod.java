@@ -3,11 +3,10 @@ package kr.gyulbit.gyulphone;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -27,10 +26,10 @@ public class GyulPhoneMod implements ClientModInitializer {
     public void onInitializeClient() {
         PhoneConfig.load();
 
-        OPEN_PHONE_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        OPEN_PHONE_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.gyulphone.open",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_P,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_P,
                 KeyMapping.Category.MISC
         ));
 
@@ -44,7 +43,6 @@ public class GyulPhoneMod implements ClientModInitializer {
             }
         });
 
-        // 서버 채팅에서 귤스타그램·새 문자 알림 자동 수집 -> 잠금화면 배너 & 앱 피드 연동!
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (overlay) return;
             String raw = message.getString();
