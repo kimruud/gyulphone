@@ -594,7 +594,7 @@ public class GyulPhoneScreen extends Screen {
         if (mc.level != null) {
             if (mc.level.isThundering()) wTxt = "뇌우 ⛈";
             else if (mc.level.isRaining()) wTxt = "비 🌧";
-            dayTime = mc.level.getDayTime() % 24000;
+            dayTime = mc.level.getGameTime() % 24000;
         }
         int hour = (int) ((dayTime / 1000 + 6) % 24);
         int min = (int) ((dayTime % 1000) * 60 / 1000);
