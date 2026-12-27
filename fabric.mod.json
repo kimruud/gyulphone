@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gyulphone",
+  "version": "${version}",
+  "name": "GyulPhone 18 Pro",
+  "description": "귤빛마을 전용 화면 우측 하단 스마트폰 OS 모드 (잠금화면 PIN, 귤스토어, 귤스타그램, 실시간 지도, 전화/문자/귤페이)",
+  "authors": ["GyulbitVillage"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "kr.gyulbit.gyulphone.GyulPhoneMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
